@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zepto | Retention & Churn Analysis</title>
+<style>
+:root{--ink:#17211c;--muted:#66736b;--line:#e5ebe6;--bg:#f5f7f5;--green:#176b45;--lime:#c8f169;--white:#fff;--orange:#b65d24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:32px 22px 56px}.top{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}.brand{font-weight:800;letter-spacing:-.04em;font-size:22px}.tag{font-size:12px;color:var(--green);background:#e8f4ec;padding:7px 11px;border-radius:30px;font-weight:700}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.04;letter-spacing:-.055em;margin:12px 0}.sub{color:var(--muted);max-width:720px;margin:0 0 22px}
+.alert{background:#fff7e9;border:1px solid #f1dfbd;color:#70451e;border-radius:12px;padding:13px 16px;font-size:13px;margin:20px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 3px 14px #183b2410}
+.kpi-label{font-size:12px;color:var(--muted);font-weight:650}.kpi{font-size:29px;letter-spacing:-.045em;font-weight:800;margin:6px 0 1px}.hint{font-size:12px;color:var(--muted)}
+.section{margin-top:28px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:12px}h2{font-size:21px;letter-spacing:-.03em;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel h3{font-size:15px;margin:0 0 4px}.desc{color:var(--muted);font-size:12px;margin:0 0 17px}
+.bars{display:grid;gap:13px}.barrow{display:grid;grid-template-columns:76px 1fr 52px;gap:10px;align-items:center;font-size:12px}.track{height:11px;background:#edf1ed;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--green);border-radius:20px}.val{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}
+.insight{background:#f0f6f1;border-radius:12px;padding:14px;margin-top:15px;font-size:13px}.insight strong{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:12px 8px;border-bottom:1px solid #edf1ed}tr:last-child td{border-bottom:0}.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:20px;background:#eef5ef;padding:4px 8px;font-size:11px;font-weight:700;color:var(--green)}
+select{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 10px;color:var(--ink);font:inherit;font-size:12px}
+.fin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fin{background:#f7f9f7;border-radius:11px;padding:13px}.fin span{display:block;color:var(--muted);font-size:11px}.fin b{font-size:21px;letter-spacing:-.03em}
+.footer{border-top:1px solid var(--line);margin-top:34px;padding-top:17px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.fin-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.wrap{padding:22px 14px 40px}.grid{gap:8px}.card,.panel{padding:14px}.kpi{font-size:24px}.barrow{grid-template-columns:66px 1fr 45px}.fin-grid{grid-template-columns:1fr 1fr}table{font-size:11px}td,th{padding:9px 5px}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><div class="brand">zepto<span style="color:var(--green)">/</span>insights</div><span class="tag">PORTFOLIO CASE STUDY · SYNTHETIC DATA</span></div>
+<h1>Retention, churn<br>& customer value</h1>
+<p class="sub">A 60-day transaction-level simulation exploring repeat behaviour, RFM segments and the economics of a hypothetical retention programme for a quick-commerce business.</p>
+<div class="alert"><b>Important data note:</b> All customers, transactions and outcomes shown here are simulated. This is an independent portfolio exercise, not Zepto internal data, an official Zepto analysis or a record of actual campaign performance.</div>
+<div class="grid">
+<div class="card"><div class="kpi-label">Simulated customers</div><div class="kpi">100,000</div><div class="hint">Unique user base</div></div>
+<div class="card"><div class="kpi-label">Orders · 60 days</div><div class="kpi">293,864</div><div class="hint">2.94 orders per user</div></div>
+<div class="card"><div class="kpi-label">30-day repeat rate</div><div class="kpi">41.8%</div><div class="hint">Cumulative repeat metric</div></div>
+<div class="card"><div class="kpi-label">Duplicate same-day orders</div><div class="kpi">0</div><div class="hint">Validation check passed</div></div>
+</div>
+<section class="section"><div class="section-head"><div><h2>Repeat activity over time</h2><p>Share of all simulated users with at least one order in each fixed window</p></div></div>
+<div class="panel"><div class="bars">
+<div class="barrow"><span>Days 5–7</span><div class="track"><div class="fill" style="width:22.34%"></div></div><span class="val">22.34%</span></div>
+<div class="barrow"><span>Days 12–14</span><div class="track"><div class="fill" style="width:27.06%"></div></div><span class="val">27.06%</span></div>
+<div class="barrow"><span>Days 28–30</span><div class="track"><div class="fill" style="width:24.5%"></div></div><span class="val">24.50%</span></div>
+<div class="barrow"><span>Days 43–45</span><div class="track"><div class="fill" style="width:20%"></div></div><span class="val">20.00%</span></div>
+<div class="barrow"><span>Days 58–60</span><div class="track"><div class="fill" style="width:16.8%"></div></div><span class="val">16.80%</span></div>
+</div><div class="insight"><strong>Readout:</strong> Activity in the final observation window is lower than in the earlier windows. This is a simulated pattern and should not be interpreted as Zepto's actual retention trend.</div></div></section>
+<section class="section"><div class="section-head"><div><h2>RFM customer segmentation</h2><p>Day-30 snapshot · recency, frequency and monetary value</p></div><select id="segmentFilter" aria-label="Filter RFM segment"><option value="all">All segments</option><option>Champions</option><option>Loyalists</option><option>Promising New</option><option>At-Risk Slipping</option><option>Lapsed / One-Timers</option></select></div>
+<div class="panel"><div style="overflow-x:auto"><table><thead><tr><th>Segment</th><th class="num">Users</th><th class="num">User share</th><th class="num">Avg. orders</th><th class="num">GMV share</th></tr></thead><tbody id="rfmRows">
+<tr data-segment="Champions"><td><b>Champions</b></td><td class="num">8,000</td><td class="num">8.0%</td><td class="num">7.2</td><td class="num">31.89%</td></tr>
+<tr data-segment="Loyalists"><td><b>Loyalists</b></td><td class="num">12,000</td><td class="num">12.0%</td><td class="num">3.8</td><td class="num">23.10%</td></tr>
+<tr data-segment="Promising New"><td><b>Promising New</b></td><td class="num">10,000</td><td class="num">10.0%</td><td class="num">2.0</td><td class="num">8.98%</td></tr>
+<tr data-segment="At-Risk Slipping"><td><b>At-Risk Slipping</b></td><td class="num">11,800</td><td class="num">11.8%</td><td class="num">2.3</td><td class="num">13.47%</td></tr>
+<tr data-segment="Lapsed / One-Timers"><td><b>Lapsed / One-Timers</b></td><td class="num">58,200</td><td class="num">58.2%</td><td class="num">1.0</td><td class="num">22.56%</td></tr>
+</tbody></table></div><p class="desc" style="margin:14px 0 0">Segment rules: Champions — recency ≤3d, ≥6 orders, spend ≥₹2,700; Loyalists — recency ≤7d, ≥3 orders, spend ≥₹1,200; Promising New — recency ≤7d and exactly 2 orders; At-Risk — recency 8–21d and ≥2 orders; remaining users — Lapsed / One-Timers.</p></div></section>
+<section class="section"><div class="section-head"><div><h2>Early-order behaviour association</h2><p>Observed final-window activity by early order frequency</p></div></div>
+<div class="two"><div class="panel"><h3>Days 58–60 active rate</h3><p class="desc">Grouped by number of orders in Days 0–21</p>
+<div class="bars"><div class="barrow"><span>≥3 orders</span><div class="track"><div class="fill" style="width:52.3%"></div></div><span class="val">52.3%</span></div><div class="barrow"><span>Exactly 1</span><div class="track"><div class="fill" style="width:5.6%;background:var(--orange)"></div></div><span class="val">5.6%</span></div></div></div>
+<div class="panel"><h3>Interpretation</h3><p class="desc">A large difference appears between the two simulated groups.</p><p style="font-size:14px;margin:0">Users with at least three early orders show a higher later-window active rate than one-order users. This is an <b>association, not causation</b>. User intent, acquisition source and other factors may explain part of the difference.</p></div></div></section>
+<section class="section"><div class="section-head"><div><h2>Hypothetical retention scenario</h2><p>Illustrative financial model — assumptions, not observed campaign results</p></div><span class="pill">Scenario model</span></div>
+<div class="panel"><div class="fin-grid">
+<div class="fin"><span>Assumed incremental orders</span><b>80,005</b></div><div class="fin"><span>CM2 per incremental order</span><b>₹75</b></div><div class="fin"><span>Gross CM2 lift</span><b>₹60.00L</b></div>
+<div class="fin"><span>CRM + wallet cost</span><b>₹15.77L</b></div><div class="fin"><span>Net incremental CM2</span><b>₹44.24L</b></div><div class="fin"><span>Scenario ROI</span><b>280.6%</b></div>
+</div><p class="desc" style="margin:15px 0 0">Modelled return depends on assumed incremental order volume, ₹75 contribution margin per order and included CRM/wallet costs. It excludes unmodelled costs and must be validated through a controlled experiment before business use.</p></div></section>
+<section class="section"><div class="section-head"><div><h2>Methodology & validation</h2></div></div><div class="two">
+<div class="panel"><h3>Simulation design</h3><ul style="padding-left:18px;margin:10px 0 0;font-size:13px"><li>100,000 simulated users over 60 days</li><li>Unique order days per user</li><li>RFM segmentation at Day 30</li><li>Fixed-window activity and early-order cohort comparison</li><li>Scenario model with explicit financial assumptions</li></ul></div>
+<div class="panel"><h3>Quality checks</h3><ul style="padding-left:18px;margin:10px 0 0;font-size:13px"><li>Per-user order-count assertions</li><li>No duplicate user/order-day pairs</li><li>Expected RFM segment populations</li><li>30-day and 60-day order totals reconciled</li><li>Window-level activity metrics asserted</li></ul><div class="insight"><strong>All programmed assertions passed</strong> for the reproducible seed-42 run.</div></div></div></section>
+<div class="footer">Independent portfolio case study · Synthetic data · Python, NumPy, pandas & SciPy<br>Source code and reproducible metrics: <a href="https://github.com/adarshkumar9199/Zepto-Retention-Churn-Analysis" style="color:var(--green)">GitHub repository</a></div>
+</main><script>
+document.getElementById('segmentFilter').addEventListener('change',function(){const v=this.value;document.querySelectorAll('#rfmRows tr').forEach(r=>{r.hidden=v!=='all'&&r.dataset.segment!==v})});
+</script></body></html>
