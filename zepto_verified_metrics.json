@@ -1,0 +1,90 @@
+{
+  "data_disclaimer": "Synthetic portfolio simulation; not Zepto internal data or actual campaign outcomes.",
+  "organic_csv_metrics": {
+    "users": 100000,
+    "baseline_orders_30d": 208540,
+    "baseline_orders_60d": 293864,
+    "cum_repeat_30d_pct": 41.8,
+    "avg_orders_30d": 2.0854,
+    "avg_orders_60d": 2.93864,
+    "duplicate_same_day_orders": 0,
+    "fixed_windows_pct": {
+      "D5_7": 22.34,
+      "D12_14": 27.06,
+      "D28_30": 24.5,
+      "D43_45": 20,
+      "D58_60": 16.8
+    },
+    "early_order_association_d58_60_pct": {
+      "ge_3_orders_21d": 52.3,
+      "eq_1_order_21d": 5.6
+    },
+    "rfm_segments": [
+      {
+        "segment": "Champions",
+        "users": 8000,
+        "avg_aov_inr": 530,
+        "avg_orders_30d": 7.2,
+        "total_orders_30d": 57600,
+        "gmv_cr": 3.0528,
+        "user_pct": 8,
+        "gmv_share_pct": 31.890456
+      },
+      {
+        "segment": "Loyalists",
+        "users": 12000,
+        "avg_aov_inr": 485,
+        "avg_orders_30d": 3.8,
+        "total_orders_30d": 45600,
+        "gmv_cr": 2.2116,
+        "user_pct": 12,
+        "gmv_share_pct": 23.103031
+      },
+      {
+        "segment": "Promising New",
+        "users": 10000,
+        "avg_aov_inr": 430,
+        "avg_orders_30d": 2,
+        "total_orders_30d": 20000,
+        "gmv_cr": 0.86,
+        "user_pct": 10,
+        "gmv_share_pct": 8.983816
+      },
+      {
+        "segment": "At-Risk Slipping",
+        "users": 11800,
+        "avg_aov_inr": 475,
+        "avg_orders_30d": 2.3,
+        "total_orders_30d": 27140,
+        "gmv_cr": 1.28915,
+        "user_pct": 11.8,
+        "gmv_share_pct": 13.466844
+      },
+      {
+        "segment": "Lapsed / One-Timers",
+        "users": 58200,
+        "avg_aov_inr": 371,
+        "avg_orders_30d": 1,
+        "total_orders_30d": 58200,
+        "gmv_cr": 2.15922,
+        "user_pct": 58.2,
+        "gmv_share_pct": 22.555854
+      }
+    ]
+  },
+  "scenario_financial_model": {
+    "incremental_orders_60d": 80005,
+    "target_orders_60d": 373869,
+    "target_avg_orders_60d": 3.73869,
+    "cm2_per_incremental_order_inr": 75,
+    "gross_cm2_lift_inr": 6000375,
+    "total_crm_cost_inr": 1576500,
+    "net_cm2_lift_inr": 4423875,
+    "gross_return_multiple": 3.806,
+    "intervention_roi_pct": 280.6
+  },
+  "sample_size_per_arm": {
+    "unpooled": 15943,
+    "pooled": 15946
+  }
+}
